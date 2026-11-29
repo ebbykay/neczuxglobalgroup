@@ -1,0 +1,2 @@
+# Monthly management review (private)
+Period, data owner, source, extraction date, completeness and reconciliation. Report each KPI with actual, approved target, variance, direction, explanation, action owner and due date. Review commercial funnel, revenue and collections separately, costs, acquisition, delivery, research and recurring revenue. Record missing data explicitly. Reconcile financial figures with private OS and accounting records before decisions. No real business figures in public repository.
