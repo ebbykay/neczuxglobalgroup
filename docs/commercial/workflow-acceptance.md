@@ -1,0 +1,2 @@
+# Workflow acceptance checklist
+Synthetic priority opportunity yields draft and internal economics; incomplete evidence yields research without quote; failed legal or feasibility gate blocks; insufficient budget/authority requires qualification; missing permission denies; malformed quotation fails; no external side effects. Production acceptance additionally requires authenticated private OS integration, access control, review evidence, customer projection isolation and independent security review. No automatic commitments.
