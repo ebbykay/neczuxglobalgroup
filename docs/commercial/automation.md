@@ -1,0 +1,4 @@
+# Commercial automation v0.1
+CA01 trusted caller permission; CA02 opportunity gates before quotation; CA03 reuse deterministic pricing and quotation; CA04 separate customer projection and internal economics; CA05 human review required. Tests: tests/test_workflow.py.
+prepare() is a pure in-process orchestration function. No persistence, authentication, audit, approval token, scheduler, email, external actions or private OS integration. The returned envelope includes confidential internal economics and must never be sent wholesale to customers. Only the quotation projection is customer-facing, after review. Evidence and permissions must originate from trusted application code. No automatic acceptance or issuance.
+Future private integration: authenticated identity, record-level authorization, immutable versioned review, exact action approval, idempotency, audit, retry and rollback. Keep actual client records private.
