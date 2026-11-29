@@ -1,0 +1,4 @@
+# Research governance
+Lifecycle: concept -> protocol -> experiment -> evaluation -> pilot -> release. Each stage requires documented evidence and accountable human review. Research owner approves question and resources; reviewer checks methodology, ethics, data rights and reproducibility; product owner approves pilot and release. Where solo, document self-review and obtain independent review before high-risk use.
+IP: verify authorship, academic obligations, licenses, contributor agreements and confidentiality before commercialization or publication. Do not assume ownership of student research or third-party datasets. Financial decision tools require domain validation, human oversight and applicable regulatory review.
+Stop on unresolved data rights, safety, confidentiality or unacceptable model performance. No automated gate approval. Metadata validation is not proof of evidence authenticity.
