@@ -1,0 +1,3 @@
+# Product feasibility v0.1
+PF01 unit contribution and monthly operating surplus; PF02 operating break-even and horizon cost recovery; PF03 simple payback; PF04 evidence gates; PF05 input validation. Tests: tests/test_product.py.
+Model assumes constant paying customers, price, costs and full monthly collection; excludes churn, growth, tax, financing, discounting, working capital and uncertainty. Horizon net = months × monthly surplus − build cost. Recovery customers = ceiling((fixed + build/months)/unit contribution). Payback rounded up to whole months. Evidence status is self-reported, not independently validated. Review status is not approval. Actual assumptions and evidence belong in private storage.
