@@ -1,0 +1,3 @@
+# Verification
+NI01 allowlisted tools; NI02 caller-supplied permission checks; NI03 argument validation; NI04 permission-filtered lexical retrieval; NI05 deterministic ranking and source identifiers; NI06 retrieved content marked untrusted. Tests: tests/test_intelligence.py. Run python3 -m unittest discover -s tests -p 'test_*.py' -v.
+Limitations: no model adapter, authenticated identity, persistent knowledge store, semantic retrieval, agent execution, audit trail, approval UI or OS integration. Tests verify library behavior only, not resistance of an actual LLM to prompt injection. Public code uses synthetic data only.
