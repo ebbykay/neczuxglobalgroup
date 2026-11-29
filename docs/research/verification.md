@@ -1,0 +1,3 @@
+# Verification and release boundary
+RRI01 adjacent stage transitions; RRI02 mandatory evidence; RRI03 SHA-256 format; RRI04 reproducibility manifest; RRI05 invalid input rejection. Tests: tests/test_research.py, run python3 -m unittest discover -s tests -p 'test_*.py' -v.
+research/protocol.py validates metadata structure only; no evidence verification, persistence, reviewer authentication, immutable audit store, artifact execution or private OS integration. Stage records are not authorization. Production research registry requires private storage, role controls, review and retention policy. No claim of completed scientific experiments.

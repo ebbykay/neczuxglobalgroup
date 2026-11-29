@@ -1,0 +1,3 @@
+# Reproducible experiment protocol
+Study ID; research question; falsifiable hypothesis; prior literature and baseline; dataset source, collection period, rights, limitations and SHA-256; split strategy and leakage checks; method and metrics; code revision; environment/dependency versions; random seeds; execution command; results with uncertainty; negative findings; limitations; reviewer and decision.
+Predefine evaluation criteria before observing holdout results. Preserve raw data privately where permitted, immutable manifests and versioned outputs. For time-dependent financial data use chronological validation where justified. No private dataset or unpublished result in this repository. Hashes verify identity, not legality or scientific validity.
