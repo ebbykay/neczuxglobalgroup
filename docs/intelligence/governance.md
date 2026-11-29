@@ -1,0 +1,3 @@
+# AI governance and release gates
+Deny by default; authorize each tool and document at trusted server boundary. Model outputs are untrusted proposals, never permission grants. No autonomous email, payment, deletion, deployment or customer decisions. Future write actions require explicit human approval bound to exact action, parameters, actor and expiry, plus idempotency and audit. This approval mechanism is not implemented.
+Before any model integration: provider/privacy review, data minimisation, prompt injection and exfiltration tests, output validation, cost caps, audit and incident response. No paid provider or API keys approved. Human review required for financial or regulated decisions.

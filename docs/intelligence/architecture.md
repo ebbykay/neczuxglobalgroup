@@ -1,0 +1,3 @@
+# Neczux Intelligence architecture v0.1
+Proposed modular architecture: authenticated application -> policy enforcement -> assistant orchestrator -> allowlisted deterministic tools / permission-filtered retrieval -> evidence-backed response. Future provider adapter is optional and must not receive secrets or unauthorized data. Current code is a local library, not an authenticated service or LLM.
+Domains: commercial pricing, finance break-even, product research; later operations, statistical models and optimisation. No external actions or arbitrary code execution. Trusted application supplies permissions; frozenset is not authentication. Retrieval is lexical and excerpts are untrusted, not instructions. Never expose confidential records in this public repository.
