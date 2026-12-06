@@ -1,0 +1,7 @@
+import {catalogue,searchProducts,changeQuantity,total,money} from './commerce.mjs';
+let cart={};const $=id=>document.getElementById(id);
+function element(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function button(label,fn){const b=element('button',label);b.type='button';b.addEventListener('click',fn);return b;}
+function renderCart(){ $('items').replaceChildren();for(const p of catalogue){if(!cart[p.id])continue;const row=element('div','');row.className='item';row.append(element('span',p.name+' × '+cart[p.id]),button('Remove one '+p.name,()=>{cart=changeQuantity(cart,p.id,-1);renderCart();}));$('items').append(row);}if(!Object.keys(cart).length)$('items').append(element('p','Your bag is empty.'));$('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);$('total').textContent='Subtotal: '+money(total(cart));}
+function renderProducts(){const products=searchProducts($('search').value);$('products').replaceChildren();for(const p of products){const card=element('article','');card.append(element('p',p.category),element('h3',p.name),element('p',money(p.price)),button('Add '+p.name,()=>{cart=changeQuantity(cart,p.id,1);renderCart();}));$('products').append(card);}if(!products.length)$('products').append(element('p','No matching products.'));}
+$('search').addEventListener('input',renderProducts);renderProducts();renderCart();
