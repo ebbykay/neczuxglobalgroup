@@ -14,7 +14,7 @@ class Page(HTMLParser):
             if a.get(key): self.links.append((self.getpos()[0],a[key]))
 
 pages={}
-for path in ROOT.glob('*.html'):
+for path in [*ROOT.glob('*.html'), ROOT / 'store' / 'index.html']:
     page=Page(); page.feed(path.read_text(encoding='utf-8')); pages[path.resolve()]=page
 errors=[]
 for path,page in pages.items():

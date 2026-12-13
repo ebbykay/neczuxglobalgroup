@@ -66,7 +66,7 @@
         }
     }
     </script>
-</head>
+<link rel="stylesheet" href="styles/footer.css"></head>
 <body>
 
     <!-- Skip Link -->
@@ -85,55 +85,24 @@
 
     <!-- ===== HEADER ===== -->
     <header class="main-header">
-        <div class="container">
-            <nav class="navbar">
-                <a href="index.html" class="logo">
-                    <img src="ngg-images/NGG.png" alt="Neczux Global Group Logo" width="38" height="38">
-                    <span class="logo-text">Neczux Global Group Ltd.</span>
-                </a>
-                <div class="nav-menu">
-                    <ul class="nav-list">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-<li><a href="divisions.html">Divisions</a></li>
-                        <li class="dropdown">
-                            <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
-                            <div class="dropdown-menu">
-                                <div class="dropdown-grid">
-                                    <a href="services.html#tech-automation" class="dropdown-column">
-                                        <h4><i class="fas fa-robot"></i> Technology & Automation</h4>
-                                        
-                                        <span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span>
-                                    </a>
-                                    <a href="services.html#creative-design" class="dropdown-column">
-                                        <h4><i class="fas fa-palette"></i> Creative Design</h4>
-                                        
-                                        <span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span>
-                                    </a>
-                                    <a href="services.html#strategic-growth" class="dropdown-column">
-                                        <h4><i class="fas fa-chart-line"></i> Strategic Growth & Training</h4>
-                                        
-                                        <span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span>
-                                    </a>
-                                    <a href="products.html" class="dropdown-column">
-                                        <h4><i class="fas fa-box-open"></i> Product & Resource Store</h4>
-                                        
-                                        <span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="training.html">Training</a></li>
-                        <li><a href="contact.html" class="nav-cta active" aria-current="page">Get Started</a></li>
-                    </ul>
-                </div>
-                <button class="mobile-menu-btn" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </nav>
-        </div>
-    </header>
+  <div class="container"><nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo"><img src="ngg-images/NGG.png" alt="" width="38" height="38"><span class="logo-text">Neczux Global Group</span></a>
+    <button class="mobile-menu-btn" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Main menu"><span></span><span></span><span></span></button>
+    <div class="nav-menu" id="navMenu"><ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="division-nav"><a href="divisions.html">Divisions</a>
+        <button type="button" aria-controls="division-links" aria-label="Division pages" aria-expanded="false">⌄</button>
+        <div id="division-links" hidden><a href="strategy.html">Strategy</a>
+<a href="systems.html">Systems</a>
+<a href="studio.html">Studio</a>
+<a href="academy-network.html">Academy &amp; Network</a></div>
+      </li>
+      <li><a href="store/">Shop</a></li>
+      <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+    </ul></div>
+  </nav></div>
+</header>
 
     <!-- ===== MAIN CONTENT ===== -->
     <main id="main-content">
@@ -265,7 +234,7 @@
                                     <option value="creative-design">Creative Design & Digital Presence</option>
                                     <option value="strategic-growth">Strategy</option>
 <option value="academy">Academy / Training</option>
-                                    <option value="product-store">Network &amp; Store</option>
+                                    <option value="network">Network / Partnerships</option><option value="product-store">Shop</option>
 <option value="bundle">Integrated product bundle</option>
                                     <option value="multiple">Multiple Services</option>
                                     <option value="not-sure">Not Sure Yet / Consultation</option>
@@ -279,7 +248,7 @@
 
                             <div class="form-group">
                                 <label for="message">Your Message <span style="color:var(--teal);">*</span></label>
-                                <div class="form-group"><label for="requestType">Request type</label><select id="requestType" name="request_type"><option value="quote">Request a quotation</option><option value="consultation">Consultation</option><option value="procurement">Product sourcing</option><option value="training">Training enquiry</option><option value="partnership">Partnership</option></select></div><div class="form-group"><label for="package">Service package (optional)</label><select id="package" name="package"><option value="">Custom / not selected</option><option value="business-launch">Business launch</option><option value="website">Website launch</option><option value="automation">Workflow improvement</option><option value="analytics">Business analytics</option><option value="brand">Brand essentials</option><option value="training">Skills development</option><option value="sourcing">Business procurement</option></select></div><input type="hidden" id="category" name="category"><input type="hidden" id="training" name="training"><textarea id="message" name="message" rows="5" required placeholder="Tell us about your project, goals, or inquiry…" minlength="10"></textarea>
+                                <div class="form-group"><label for="requestType">Request type</label><select id="requestType" name="request_type"><option value="quote">Request a quotation</option><option value="consultation">Consultation</option><option value="procurement">Product sourcing</option><option value="training">Training enquiry</option><option value="partnership">Partnership</option></select></div><div class="form-group"><label for="package">Service package (optional)</label><select id="package" name="package"><option value="">Custom / not selected</option><option value="business-launch">Business launch</option><option value="website">Website launch</option><option value="automation">Workflow improvement</option><option value="analytics">Business analytics</option><option value="brand">Brand essentials</option><option value="training">Skills development</option><option value="partnership">Partnership planning</option><option value="sourcing">Business procurement</option></select></div><input type="hidden" id="category" name="category"><input type="hidden" id="training" name="training"><textarea id="message" name="message" rows="5" required placeholder="Tell us about your project, goals, or inquiry…" minlength="10"></textarea>
                             </div>
 
                             <div class="form-group checkbox-group">
@@ -412,92 +381,18 @@
     </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="main-footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <img src="ngg-images/NGG3.png" alt="Neczux Global Group Footer Logo" width="36" height="36" loading="lazy">
-                        <span>Neczux Global Group</span>
-                    </div>
-                    <p class="footer-description">
-                        Integrated business development and technology solutions — from idea to scale.
-                        Vision Meets Venture.
-                    </p>
-                    <div class="footer-contact-info">
-                        <a href="mailto:info@neczuxglobal.com" aria-label="Email us">
-                            <i class="fas fa-envelope" aria-hidden="true"></i> <span class="__cf_email__" data-cfemail="711f14120b0409161d1e13101d16031e040131161c10181d5f121e1c">info@neczuxglobal.com</span>
-                        </a>
-                        <a href="tel:+233542343611" aria-label="Call us alternate number">
-                            <i class="fas fa-phone" aria-hidden="true"></i> +233 542 343 611
-                        </a>
-                        <a href="https://wa.me/233247298881" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i> +233 247 298 881
-                        </a>
-                        <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Accra, Ghana</p>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="services.html#tech-automation">IT & Automation</a></li>
-                        <li><a href="services.html#creative-design">Creative Design</a></li>
-                        <li><a href="services.html#strategic-growth">Strategic Growth</a></li>
-                        <li><a href="products.html">Product Store</a></li>
-                        <li><a href="training.html">Training Services</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="about.html#leadership">Leadership</a></li>
-                        
-                        <li><a href="portfolio.html">Portfolio</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Connect</h4>
-                    <div class="footer-socials">
-                        <a href="https://www.linkedin.com/company/neczuxglobal" target="_blank" rel="noopener" aria-label="Follow us on LinkedIn">
-                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.instagram.com/neczuxglobal" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
-                            <i class="fab fa-instagram" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://x.com/neczuxglobal" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://www.facebook.com/neczuxglobal" target="_blank" rel="noopener" aria-label="Follow us on Facebook">
-                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@neczuxglobal" target="_blank" rel="noopener" aria-label="Follow us on TikTok">
-                            <i class="fab fa-tiktok" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.youtube.com/@neczuxglobal" target="_blank" rel="noopener" aria-label="Subscribe to our YouTube channel">
-                            <i class="fab fa-youtube" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                    <div class="newsletter">
-                        <p style="color:rgba(245,245,243,0.6);font-size:0.85rem;margin-bottom:0.75rem;">Subscribe for updates</p>
-                        <form class="newsletter-form" id="footerNewsletter" aria-label="Newsletter signup">
-                            <input type="email" placeholder="Your email" required aria-label="Email address">
-                            <button type="submit" aria-label="Subscribe"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2025 Neczux Global Group Ltd. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="privacy-policy.html">Privacy Policy</a>
-                    <a href="terms-of-service.html">Terms of Service</a>
-                    <a hre
+    <footer class="group-footer">
+  <div><strong>NECZUX</strong><b>VISION MEETS VENTURE</b>Integrated Business &amp; Technology Builder.</div>
+  <nav aria-label="Company"><b>Company</b>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="divisions.html">Divisions</a>
+    <a href="store/">Shop</a><a href="contact.html">Contact</a><a href="https://neczux-os-staging.onrender.com/" rel="noreferrer">Admin</a>
+  </nav>
+  <nav aria-label="Explore"><b>Explore</b>
+    <a href="portfolio.html">Portfolio</a><a href="portfolio.html#insights">Insights</a>
+    <a href="academy-network.html#network">Partnerships</a><a href="contact.html">Contact</a>
+  </nav>
+  <small>© 2026 Neczux Global Group Ltd. All rights reserved.</small>
+</footer>
     <button id="scrollToTop" class="scroll-top-btn" aria-label="Back to top" title="Back to top">
         <i class="fas fa-chevron-up"></i>
     </button>

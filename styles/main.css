@@ -1083,7 +1083,7 @@ p:last-child { margin-bottom: 0; }
 
 .service-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%,280px),1fr));
     gap: 1rem;
 }
 .service-item {
@@ -1312,7 +1312,7 @@ textarea { resize: vertical; min-height: 120px; }
 .products-categories { padding: var(--section-pad); background: var(--white-pure); }
 .categories-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%,300px),1fr));
     gap: 1.5rem;
 }
 
@@ -1458,7 +1458,7 @@ textarea { resize: vertical; min-height: 120px; }
 .training-programs { padding: var(--section-pad); background: var(--white-pure); }
 .programs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%,300px),1fr));
     gap: 1.5rem;
 }
 .program-card {
@@ -1859,7 +1859,7 @@ textarea { resize: vertical; min-height: 120px; }
 /* Skip to Content Link */
 .skip-link {
     position: absolute;
-    top: -40px;
+    top: -5rem;
     left: 0;
     background: var(--navy);
     color: white;
@@ -2225,3 +2225,43 @@ textarea { resize: vertical; min-height: 120px; }
 
 /* Division architecture: shared responsive components */
 .division-section{padding:3rem 1.5rem}.division-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.25rem}.division-card{padding:1.5rem;border:1px solid #dce3eb;border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:.75rem}.division-card a{color:#0B1630;text-decoration:underline;text-underline-offset:3px}.division-index{color:#087b76;font-weight:700}.division-intro{background:#0B1630;padding:5rem 0;color:white}.division-intro h1,.division-intro p{color:white}.division-header{padding:1rem 0;background:#F5F7FA}.division-header nav{display:flex;flex-wrap:wrap;gap:1rem}.division-header a{color:#0B1630}.division-card a:focus-visible,.division-header a:focus-visible{outline:3px solid #087b76;outline-offset:4px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Division disclosure and service catalogue */
+.division-nav {display:flex;align-items:center;position:relative;flex-wrap:wrap}
+.nav-list .division-nav > a {padding-right:.25rem}
+.division-nav button {
+    background:none;border:0;color:var(--navy);font-size:1.3rem;
+    width:40px;height:44px;cursor:pointer;padding-bottom:.45rem;
+}
+.division-nav button[aria-expanded=true] {transform:rotate(180deg)}
+#division-links {
+    position:absolute;top:100%;left:0;min-width:15rem;
+    padding:.5rem;background:white;box-shadow:var(--shadow-lg);
+    border:1px solid #dce3eb;border-radius:12px;
+}
+.division-page,.division-section,[id="network"] {scroll-margin-top:6rem}
+.division-page .division-intro {padding:8rem 0 3rem}
+.division-intro a,.division-intro a:hover {color:#5ee0d1}
+.division-intro h1 {margin:.8rem 0;font-size:clamp(2rem,5vw,3.5rem)}
+.division-intro p {max-width:62ch}
+.division-page h2 {font-size:1.55rem;margin:2rem 0 1rem}
+.destinations,.catalogue {display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.destinations h2 {font-size:1.45rem;margin:0}
+.destinations article {position:relative;scroll-margin-top:6rem}
+.destinations article:hover,.destinations article:focus-within {border-color:#087b76;box-shadow:var(--shadow-sm)}
+.destinations a::after {content:"";position:absolute;inset:0}
+.destinations .capabilities {font-size:.92rem;color:#475569}
+.destinations a,.division-page .division-card a {margin-top:auto;font-weight:700;color:#066561}
+.catalogue>div {border-top:1px solid #dce3eb;padding:1rem 0}
+.catalogue dt {font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.catalogue dd {margin:0;line-height:1.65}
+.catalogue a {text-decoration:underline}
+@media(max-width:900px){.navbar {gap:.4rem}.nav-list li a {padding-inline:.55rem}}
+@media(max-width:768px){
+    .nav-menu:not(.active) {visibility:hidden}
+    .nav-menu.active {height:calc(100dvh - 72px);overscroll-behavior:contain}
+    .nav-list .division-nav > a {width:auto;flex:1}
+    #division-links {position:static;width:100%;min-width:0;box-shadow:none}
+    .destinations,.catalogue {grid-template-columns:1fr}
+}
+@media(max-width:480px){.service-pillar .btn,.product-link-box .btn {white-space:normal;max-width:100%;text-align:center}}

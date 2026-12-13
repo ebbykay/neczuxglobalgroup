@@ -10,40 +10,28 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="ngg-images/favicon.png">
-</head>
+<link rel="stylesheet" href="styles/footer.css"></head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="main-header">
-        <div class="container">
-            <nav class="navbar">
-                <a href="index.html" class="logo">
-                    <img src="ngg-images/NGG.png" alt="Neczux Global Group Logo" width="38" height="38">
-                    <span class="logo-text">Neczux Global Group</span>
-                </a>
-                <div class="nav-menu" id="navMenu">
-                    <ul class="nav-list">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li class="dropdown">
-                            <a href="services.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <i class="fas fa-chevron-down"></i></a>
-                            <div class="dropdown-menu"><div class="dropdown-grid">
-                                <a href="services.html#tech-automation" class="dropdown-column"><h4><i class="fas fa-robot"></i> Technology & Automation</h4><span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span></a>
-                                <a href="services.html#creative-design" class="dropdown-column"><h4><i class="fas fa-palette"></i> Creative Design</h4><span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span></a>
-                                <a href="services.html#strategic-growth" class="dropdown-column"><h4><i class="fas fa-chart-line"></i> Strategic Growth & Training</h4><span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span></a>
-                                <a href="products.html" class="dropdown-column"><h4><i class="fas fa-box-open"></i> Product Store</h4><span class="dd-link">Explore <i class="fas fa-arrow-right"></i></span></a>
-                            </div></div>
-                        </li>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="training.html">Training</a></li>
-                        <li><a href="contact.html" class="nav-cta">Get Started</a></li>
-                    </ul>
-                </div>
-                <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
-                    <span></span><span></span><span></span>
-                </button>
-            </nav>
-        </div>
-    </header>
+  <div class="container"><nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo"><img src="ngg-images/NGG.png" alt="" width="38" height="38"><span class="logo-text">Neczux Global Group</span></a>
+    <button class="mobile-menu-btn" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Main menu"><span></span><span></span><span></span></button>
+    <div class="nav-menu" id="navMenu"><ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="division-nav"><a href="divisions.html">Divisions</a>
+        <button type="button" aria-controls="division-links" aria-label="Division pages" aria-expanded="false">⌄</button>
+        <div id="division-links" hidden><a href="strategy.html">Strategy</a>
+<a href="systems.html">Systems</a>
+<a href="studio.html">Studio</a>
+<a href="academy-network.html">Academy &amp; Network</a></div>
+      </li>
+      <li><a href="store/">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+  </nav></div>
+</header>
     <main id="main-content">
         <section class="page-hero">
             <div class="container">
@@ -66,7 +54,18 @@
                 <p>Questions about our cookie use? Email <a href="mailto:info@neczuxglobal.com" style="color:var(--navy);">info@neczuxglobal.com</a>.</p>
             </div>
         </section>
-    </main>
+    </main><footer class="group-footer">
+  <div><strong>NECZUX</strong><b>VISION MEETS VENTURE</b>Integrated Business &amp; Technology Builder.</div>
+  <nav aria-label="Company"><b>Company</b>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="divisions.html">Divisions</a>
+    <a href="store/">Shop</a><a href="contact.html">Contact</a><a href="https://neczux-os-staging.onrender.com/" rel="noreferrer">Admin</a>
+  </nav>
+  <nav aria-label="Explore"><b>Explore</b>
+    <a href="portfolio.html">Portfolio</a><a href="portfolio.html#insights">Insights</a>
+    <a href="academy-network.html#network">Partnerships</a><a href="contact.html">Contact</a>
+  </nav>
+  <small>© 2026 Neczux Global Group Ltd. All rights reserved.</small>
+</footer>
     <button id="scrollToTop" class="scroll-top-btn" aria-label="Back to top" title="Back to top">
         <i class="fas fa-chevron-up"></i>
     </button>
