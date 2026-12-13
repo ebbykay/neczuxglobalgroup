@@ -18,58 +18,50 @@ document.addEventListener('DOMContentLoaded', function () {
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const navMenu   = document.querySelector('.nav-menu');
 
+    const division = document.querySelector('.division-nav');
+    const toggle = division?.querySelector('button');
+    const links = document.getElementById('division-links');
+
+    function showDivisions(open) {
+        if (!links || !toggle) return;
+        links.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+    }
+
     function closeMenu() {
+        showDivisions(false);
         navMenu?.classList.remove('active');
         mobileBtn?.classList.remove('active');
         mobileBtn?.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        document.querySelectorAll('.dropdown.open').forEach(d => {
-            d.classList.remove('open');
-            d.querySelector('.dropdown-menu')?.classList.remove('open');
-            d.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', 'false');
-        });
     }
 
     if (mobileBtn && navMenu) {
-        mobileBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const isOpen = navMenu.classList.toggle('active');
-            this.classList.toggle('active', isOpen);
-            this.setAttribute('aria-expanded', String(isOpen));
-            document.body.style.overflow = isOpen ? 'hidden' : '';
+        mobileBtn.addEventListener('click', () => {
+            if (navMenu.classList.contains('active')) return closeMenu();
+            navMenu.classList.add('active');
+            mobileBtn.classList.add('active');
+            mobileBtn.setAttribute('aria-expanded', 'true');
         });
-
-        document.addEventListener('click', function (e) {
-            if (navMenu.classList.contains('active') &&
-                !navMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+        toggle?.addEventListener('click', () => showDivisions(links.hidden));
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            if (links && !links.hidden) {
+                showDivisions(false);
+                toggle.focus();
+            } else if (navMenu.classList.contains('active')) {
                 closeMenu();
+                mobileBtn.focus();
             }
         });
-
-        navMenu.querySelectorAll('.nav-list > li > a:not(.dropdown-toggle), .dropdown-menu a')
-            .forEach(link => link.addEventListener('click', closeMenu));
+        function dismiss(event) {
+            if (!division?.contains(event.target)) showDivisions(false);
+            if (!header.contains(event.target)) closeMenu();
+        }
+        document.addEventListener('click', dismiss);
+        document.addEventListener('focusin', dismiss);
+        window.matchMedia('(max-width: 768px)').addEventListener('change', closeMenu);
+        window.addEventListener('pageshow', closeMenu);
     }
-
-    // ===== MOBILE DROPDOWN =====
-    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
-        toggle.addEventListener('click', function (e) {
-            if (window.innerWidth <= 768) {
-                e.preventDefault();
-                e.stopPropagation();
-                const dropdown = this.closest('.dropdown');
-                document.querySelectorAll('.dropdown.open').forEach(d => {
-                    if (d !== dropdown) {
-                        d.classList.remove('open');
-                        d.querySelector('.dropdown-menu')?.classList.remove('open');
-                        d.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', 'false');
-                    }
-                });
-                const isOpen = dropdown.classList.toggle('open');
-                dropdown.querySelector('.dropdown-menu')?.classList.toggle('open', isOpen);
-                this.setAttribute('aria-expanded', String(isOpen));
-            }
-        });
-    });
 
     // ===== SMOOTH SCROLL =====
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -188,7 +180,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const status = document.getElementById('inquiryStatus');
         const requestType = document.getElementById('requestType');
         if (requestType) {
-            if (params.get('category') || ['product-store','bundle'].includes(params.get('service'))) requestType.value = 'procurement';
+            if (params.get('service') === 'network') requestType.value = 'partnership';
+            else if (params.get('category') || ['product-store','bundle'].includes(params.get('service'))) requestType.value = 'procurement';
             else if (params.get('training') || params.get('service') === 'academy') requestType.value = 'training';
             else if (params.get('service') === 'not-sure') requestType.value = 'consultation';
         }

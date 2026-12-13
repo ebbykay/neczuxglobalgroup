@@ -1,0 +1,19 @@
+.group-footer {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:2rem;
+    padding:3rem max(5%,calc((100% - 1150px)/2));
+    background:#0b1630;
+    color:#ebf1f8;
+    font:1rem/1.65 Lato,sans-serif;
+}
+.group-footer strong {font:700 1.65rem Poppins,sans-serif}
+.group-footer b {display:block;color:#5ee0d1;margin-bottom:.5rem}
+.group-footer nav {display:flex;flex-direction:column;gap:.35rem}
+.group-footer a {color:inherit;width:fit-content;text-decoration:none}
+.group-footer a:hover,.group-footer a:focus {text-decoration:underline}
+.group-footer small {grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:1rem}
+@media(max-width:650px){
+    .group-footer {grid-template-columns:1fr 1fr;gap:1.5rem}
+    .group-footer div {grid-column:1/-1}
+}
