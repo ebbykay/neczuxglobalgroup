@@ -1,0 +1,15 @@
+.git
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/*.db
+**/*.sqlite3
+**/node_modules
+**/dist
+**/*.log
+.screenshots
+.vscode
+test_reports
+memory
+docs

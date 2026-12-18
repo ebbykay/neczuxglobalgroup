@@ -75,3 +75,10 @@ logs in `store/test_reports/`. Individual suites: `frontend` or `backend` as
 the script argument. CI additionally runs `npm audit --omit=dev --audit-level=high`.
 
 The separate Store quality GitHub Actions workflow runs build/test jobs; corporate-site deployment is unchanged.
+
+## Hosted preview
+
+See [deployment guide](docs/DEPLOYMENT.md) for the single-service Docker preview.
+It serves both the built storefront and catalogue API from one origin; checkout
+and admin capabilities remain disabled. The published static storefront is not
+replaced by this deployment.

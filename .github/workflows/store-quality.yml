@@ -48,3 +48,29 @@ jobs:
           name: store-api-test-report
           path: store/test_reports/backend.log
           if-no-files-found: ignore
+  preview-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build preview image
+        run: docker build -t neczux-store-preview:ci store
+      - name: Smoke test the read-only preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name store-preview -p 127.0.0.1:10000:10000 neczux-store-preview:ci
+          trap 'docker logs store-preview; docker rm -f store-preview' EXIT
+          ready=false
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:10000/api/health >/tmp/store-health.json; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+          test "$ready" = true
+          python -c 'import json; h=json.load(open("/tmp/store-health.json")); assert h["status"]=="ok" and h["demo_orders_enabled"] is False'
+          curl --fail --silent http://127.0.0.1:10000/ | grep -q 'Neczux Store'
+          curl --fail --silent http://127.0.0.1:10000/api/products | python -c 'import json,sys; assert len(json.load(sys.stdin)) == 4'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"items":[{"product_id":"demo-1","quantity":1}]}' http://127.0.0.1:10000/api/orders)" = 403
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:10000/api/admin/orders)" = 401
