@@ -7,15 +7,15 @@ reports="$store_dir/test_reports"
 mkdir -p "$reports"
 
 check_frontend() (
-  cd "$store_dir"
-  node --test commerce.test.mjs
-  cd frontend
-  npm test
+  cd "$store_dir" &&
+  node --test commerce.test.mjs &&
+  cd frontend &&
+  npm test &&
   npm run build
 )
 
 check_backend() (
-  cd "$store_dir/backend"
+  cd "$store_dir/backend" &&
   python -m unittest discover -s tests -v
 )
 
