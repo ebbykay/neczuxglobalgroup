@@ -3,6 +3,14 @@
 ## Boundary
 Keep the existing corporate website, navigation and static store route intact. The new application is independently buildable in `store/frontend` and `store/backend`. Use a same-origin reverse proxy for the API in any future hosted preview; never use the static GitHub Pages origin as an API server.
 
+## Repository conventions
+
+The Store follows the provided folder reference while staying inside the corporate
+repository. See the [folder tree](../README.md#structure), [requirements](../memory/PRD.md),
+and [test configuration](../memory/TEST_CONFIGURATION.md). Frontend and backend tests
+live alongside their respective applications; shared quality scripts and generated
+reports are maintained under the Store boundary.
+
 ## Customer frontend
 | Route (hash-based for static preview) | Module |
 | --- | --- |

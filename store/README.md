@@ -2,10 +2,50 @@
 The existing static `/store/` remains the published storefront. This branch adds an isolated React and Python development preview, based on the supplied Emergent directory listing. The actual Emergent code and screenshots were not available; the React interface uses the existing store palette and sample catalogue as a provisional design.
 
 ## Structure
-- `index.html`, `store.css`, `store.mjs`, `commerce.mjs`: existing static storefront, unchanged.
-- `frontend/`: independent React/Vite storefront with reusable layout, product cards, shopping bag and individual customer and admin routes.
-- `backend/`: FastAPI API, SQLite sample catalogue, simulated orders and protected administration.
-- `docs/ARCHITECTURE.md`: contracts, security boundaries and release gates.
+
+```text
+.github/workflows/         Repository-wide CI and deployment
+store/
+├── .screenshots/         Approved visual references and review captures
+├── .vscode/              Store workspace settings (open store/ in VS Code)
+├── backend/
+│   ├── tests/            FastAPI tests
+│   ├── requirements.txt
+│   └── server.py
+├── frontend/
+│   ├── public/           Static assets, copied as-is by Vite
+│   ├── src/
+│   │   ├── components/   Shared layout and product UI
+│   │   ├── pages/        Customer and admin route views
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── api.js
+│   │   ├── CartContext.jsx
+│   │   ├── cart.js
+│   │   ├── index.css
+│   │   ├── index.jsx
+│   │   └── useRequest.js
+│   ├── tests/            Frontend unit tests
+│   ├── index.html        Vite HTML entry point
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+├── memory/               Product requirements and safe test configuration
+├── scripts/              Shared quality-check script
+├── test_reports/         Generated check logs (ignored by Git)
+├── docs/                 Architecture and release guidance
+├── index.html            Existing published storefront
+├── store.css
+├── store.mjs
+├── commerce.mjs
+├── commerce.test.mjs
+└── README.md
+```
+
+This adapts the supplied repository-tree reference within the Store boundary.
+The corporate website and root GitHub workflows remain outside `store/`.
+Vite intentionally uses a root `index.html` and npm lockfile rather than
+duplicating a Create React App HTML entry or introducing a second package manager.
 
 ## Run locally
 Prerequisites: Node 24 and Python 3.12. From the repository root, in the first terminal:
@@ -29,8 +69,9 @@ By default ordering and administration are disabled. To exercise simulated order
 Only sample products are present; no money, customer information, or actual fulfilment is handled. Do not accept real orders through this preview.
 
 ## Checks
-From repo root: `node --test store/commerce.test.mjs`.
-From frontend: `npm test && npm run build && npm audit --omit=dev`.
-From backend: `python -m unittest discover -s tests -v`.
+From the repo root, after installing dependencies: `bash store/scripts/check-store.sh`.
+It runs both applications and the existing static commerce unit tests, producing
+logs in `store/test_reports/`. Individual suites: `frontend` or `backend` as
+the script argument. CI additionally runs `npm audit --omit=dev --audit-level=high`.
 
 The separate Store quality GitHub Actions workflow runs build/test jobs; corporate-site deployment is unchanged.

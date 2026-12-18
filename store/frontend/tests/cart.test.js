@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitizeCart, changeQuantity, estimate, orderLines } from './cart.js';
+import { sanitizeCart, changeQuantity, estimate, orderLines } from '../src/cart.js';
 
 test('invalid stored entries are discarded', () => {
   assert.deepEqual(sanitizeCart({ 'demo-1': 2, 'demo-2': -1, unknown: 5, 'demo-3': '3' }), { 'demo-1': 2 });
