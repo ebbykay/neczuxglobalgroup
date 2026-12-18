@@ -1,0 +1,76 @@
+name: Store quality
+on:
+  pull_request:
+    paths:
+      - 'store/**'
+      - '.github/workflows/store-quality.yml'
+  push:
+    branches: [main, 'feature/store-*']
+    paths:
+      - 'store/**'
+      - '.github/workflows/store-quality.yml'
+permissions:
+  contents: read
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: store/frontend/package-lock.json
+      - run: npm ci
+        working-directory: store/frontend
+      - run: bash store/scripts/check-store.sh frontend
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: store/frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-frontend-test-report
+          path: store/test_reports/frontend.log
+          if-no-files-found: ignore
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+        working-directory: store/backend
+      - run: bash store/scripts/check-store.sh backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-api-test-report
+          path: store/test_reports/backend.log
+          if-no-files-found: ignore
+  preview-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build preview image
+        run: docker build -t neczux-store-preview:ci store
+      - name: Smoke test the read-only preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name store-preview -p 127.0.0.1:10000:10000 neczux-store-preview:ci
+          trap 'docker logs store-preview; docker rm -f store-preview' EXIT
+          ready=false
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:10000/api/health >/tmp/store-health.json; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+          test "$ready" = true
+          python -c 'import json; h=json.load(open("/tmp/store-health.json")); assert h["status"]=="ok" and h["demo_orders_enabled"] is False'
+          curl --fail --silent http://127.0.0.1:10000/ | grep -q 'Neczux Store'
+          curl --fail --silent http://127.0.0.1:10000/api/products | python -c 'import json,sys; assert len(json.load(sys.stdin)) == 4'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"items":[{"product_id":"demo-1","quantity":1}]}' http://127.0.0.1:10000/api/orders)" = 403
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:10000/api/admin/orders)" = 401
