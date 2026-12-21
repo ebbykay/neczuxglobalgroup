@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { API } from "../api";
+import { listProducts } from "../api";
 import { ProductCard } from "../components/ProductCard";
 
 export default function Search() {
@@ -8,12 +8,14 @@ export default function Search() {
   const q = params.get("q") || "";
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error,setError]=useState("");
 
   useEffect(() => {
-    setLoading(true);
-    API.get(`/products?search=${encodeURIComponent(q)}`)
-      .then((r) => setProducts(r.data))
-      .finally(() => setLoading(false));
+    setLoading(true);setError("");
+    const c=new AbortController();
+    listProducts({q,signal:c.signal}).then(setProducts).catch(e=>{if(!c.signal.aborted){setError(e.message);setProducts([]);}})
+      .finally(()=>{if(!c.signal.aborted)setLoading(false);});
+    return ()=>c.abort();
   }, [q]);
 
   return (
@@ -21,6 +23,7 @@ export default function Search() {
       <h1 className="text-2xl font-head font-bold text-navy mb-2">Search Results</h1>
       <p className="text-ink-muted mb-8">{loading ? "Searching…" : `${products.length} result${products.length === 1 ? "" : "s"} for "${q}"`}</p>
 
+      {error && <p role="alert" className="text-red-700">{error} — refresh to retry.</p>}
       {!loading && products.length === 0 ? (
         <div className="text-center py-16 ngg-card p-10" data-testid="search-empty">
           <i className="fas fa-magnifying-glass text-3xl text-ink-soft mb-4" />

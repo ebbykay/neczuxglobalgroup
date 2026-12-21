@@ -1,5 +1,5 @@
 import React from 'react';
-import ProductCard from './ProductCard.jsx';
+import { ProductCard } from './ProductCard.jsx';
 
 export default function ProductGrid({ state }) {
   if (state.loading) return <p role="status">Loading catalogue…</p>;

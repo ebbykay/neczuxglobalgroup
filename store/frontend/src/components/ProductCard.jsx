@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { fmtGHS } from "../api";
-import { useCart } from "../cart";
-import { useToast } from "../toast";
+import { useCart } from "../CartContext.jsx";
+import { useToast } from "../toast.jsx";
 
 export function ProductCard({ product, index = 0 }) {
   const { add } = useCart();
@@ -57,7 +57,7 @@ export function ProductCard({ product, index = 0 }) {
         <div className="mt-auto flex items-end justify-between gap-2">
           <span className="font-head font-bold text-navy text-lg" data-testid={`product-price-${product.id}`}>{fmtGHS(product.selling_price)}</span>
           <button
-            onClick={() => { add(product, 1); toast.push(`${product.name} added to cart`, "success"); }}
+            disabled={product.stock <= 0} onClick={() => { add(product, 1); toast.push(`${product.name} added to cart`, "success"); }}
             className="ngg-btn ngg-btn-teal !py-2 !px-3 text-xs"
             data-testid={`add-to-cart-${product.id}`}
             aria-label={`Add ${product.name} to cart`}

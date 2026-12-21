@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { API, fmtGHS, COMPANY } from "../api";
-import { useCart } from "../cart";
-import { useToast } from "../toast";
+import { productDetails, fmtGHS } from "../api";
+import { useCart } from "../CartContext.jsx";
+import { useToast } from "../toast.jsx";
 import { ProductCard } from "../components/ProductCard";
 
 export default function ProductDetail() {
@@ -22,10 +22,9 @@ export default function ProductDetail() {
     setActiveTab("description");
     setQty(1);
     window.scrollTo({ top: 0 });
-    API.get(`/products/${slug}`)
-      .then((r) => setData(r.data))
-      .catch(() => setData(null))
-      .finally(() => setLoading(false));
+    const c=new AbortController();
+    productDetails(slug,c.signal).then(setData).catch(()=>{if(!c.signal.aborted)setData(null);}).finally(()=>{if(!c.signal.aborted)setLoading(false);});
+    return ()=>c.abort();
   }, [slug]);
 
   if (loading) return <div className="max-w-[1240px] mx-auto px-6 py-20 text-center text-ink-muted">Loading…</div>;
@@ -43,9 +42,6 @@ export default function ProductDetail() {
     add(product, qty);
     navigate("/checkout");
   };
-
-  const whatsappMsg = `Hi Neczux, I'd like to ask about: ${product.name}`;
-  const whatsappUrl = `${COMPANY.whatsappBase}?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
     <div data-testid="product-page">
@@ -110,18 +106,18 @@ export default function ProductDetail() {
             <div className="ngg-card !shadow-sm p-4 mb-5 flex items-start gap-3">
               <i className={`fas ${isLocal ? "fa-bolt text-emerald-500" : "fa-truck text-teal-dim"} text-lg mt-0.5`} />
               <div>
-                <p className="font-head font-semibold text-navy text-sm">{isLocal ? "Same-Day Delivery in Ghana" : `Delivers in ${product.delivery_estimate}`}</p>
+                <p className="font-head font-semibold text-navy text-sm">{isLocal ? "Same-Day Delivery in Ghana" : `Development listing`}</p>
                 <p className="text-xs text-ink-muted leading-relaxed mt-0.5">
                   {isLocal
                     ? "Order before 2pm — get it the same day, anywhere in Greater Accra."
-                    : "International order — we coordinate everything; tracking sent on dispatch."}
+                    : "This sample is not available for purchase or delivery."}
                 </p>
               </div>
             </div>
 
             <div className={`mb-5 inline-flex items-center gap-2 text-xs font-head font-semibold ${product.stock_status === "in_stock" ? "text-emerald-500" : "text-amber-500"}`}>
               <span className={`w-2 h-2 rounded-full ${product.stock_status === "in_stock" ? "bg-emerald-500" : "bg-amber-500"}`} />
-              {product.stock_status === "in_stock" ? "In Stock — ready to dispatch" : "On Order"}
+              {product.stock_status === "in_stock" ? "Sample stock available" : "Sample stock unavailable"}
             </div>
 
             {/* Quantity + actions */}
@@ -131,31 +127,23 @@ export default function ProductDetail() {
                   <i className="fas fa-minus text-xs" />
                 </button>
                 <span className="w-12 text-center font-head font-semibold" data-testid="qty-value">{qty}</span>
-                <button onClick={() => setQty((q) => Math.min(20, q + 1))} className="w-10 h-10 hover:bg-warm-100 transition" aria-label="Increase">
+                <button onClick={() => setQty((q) => Math.min(product.stock || 1, q + 1))} className="w-10 h-10 hover:bg-warm-100 transition" aria-label="Increase">
                   <i className="fas fa-plus text-xs" />
                 </button>
               </div>
               <button
-                onClick={() => { add(product, qty); toast.push(`Added ${qty} × ${product.name} to cart`, "success"); }}
+                disabled={product.stock<=0} onClick={() => { add(product, qty); toast.push(`Added ${qty} × ${product.name} to cart`, "success"); }}
                 className="ngg-btn ngg-btn-teal flex-1 min-w-[140px]"
                 data-testid="add-to-cart-btn"
               >
                 <i className="fas fa-bag-shopping" /> Add to Cart
               </button>
-              <button onClick={handleBuyNow} className="ngg-btn ngg-btn-navy flex-1 min-w-[140px]" data-testid="buy-now-btn">
-                <i className="fas fa-bolt" /> Buy Now
+              <button disabled={product.stock<=0} onClick={handleBuyNow} className="ngg-btn ngg-btn-navy flex-1 min-w-[140px]" data-testid="buy-now-btn">
+                <i className="fas fa-bolt" /> Preview checkout
               </button>
             </div>
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="ngg-btn !bg-emerald-500 !border-emerald-500 text-white !py-2.5 hover:!bg-emerald-600 w-full"
-              data-testid="whatsapp-inquiry"
-            >
-              <i className="fab fa-whatsapp text-base" /> Inquire on WhatsApp
-            </a>
+
           </div>
         </div>
 
@@ -201,7 +189,7 @@ export default function ProductDetail() {
             {activeTab === "reviews" && (
               <div className="max-w-3xl space-y-4" data-testid="tab-reviews-content">
                 {reviews.length === 0 ? (
-                  <p className="text-ink-muted">No reviews yet — be the first to share your thoughts.</p>
+                  <p className="text-ink-muted">No reviews available for sample products.</p>
                 ) : reviews.map((r) => (
                   <div key={r.id} className="ngg-card !shadow-sm p-5">
                     <div className="flex items-center justify-between mb-1.5">

@@ -1,5 +1,5 @@
 # Neczux Store
-The existing static `/store/` remains the published storefront. This branch adds an isolated React and Python development preview, based on the supplied Emergent directory listing. The actual Emergent code and screenshots were not available; the React interface uses the existing store palette and sample catalogue as a provisional design.
+The existing static `/store/` remains the published storefront. The Store includes an isolated React and Python development preview, based on the supplied Emergent directory listing. The actual Emergent code and screenshots were not available; the React interface uses the existing store palette and sample catalogue as a provisional design.
 
 ## Structure
 
@@ -21,6 +21,7 @@ store/
 │   │   ├── App.css
 │   │   ├── api.js
 │   │   ├── CartContext.jsx
+│   │   ├── toast.jsx
 │   │   ├── cart.js
 │   │   ├── index.css
 │   │   ├── index.jsx
@@ -29,14 +30,16 @@ store/
 │   ├── index.html        Vite HTML entry point
 │   ├── package.json
 │   ├── package-lock.json
+│   ├── postcss.config.cjs
+│   ├── tailwind.config.cjs
 │   └── vite.config.js
 ├── memory/               Product requirements and safe test configuration
 ├── scripts/              Shared quality-check script
 ├── test_reports/         Generated check logs (ignored by Git)
 ├── docs/                 Architecture and release guidance
 ├── index.html            Existing published storefront
-├── store.css
-├── store.mjs
+├── styles/store.css
+├── scripts/store.js
 ├── commerce.mjs
 ├── commerce.test.mjs
 └── README.md
@@ -80,5 +83,8 @@ The separate Store quality GitHub Actions workflow runs build/test jobs; corpora
 
 See [deployment guide](docs/DEPLOYMENT.md) for the single-service Docker preview.
 It serves both the built storefront and catalogue API from one origin; checkout
-and admin capabilities remain disabled. The published static storefront is not
-replaced by this deployment.
+and admin capabilities remain disabled. The corporate Shop page remains a static sample catalogue and links directly to the full-stack Store preview.
+
+## Configuration reconciliation
+
+The project uses Vite + npm with a single checked-in lockfile and TailwindCSS. The API adapter maps the actual development catalogue, category and stock values; all monetary values remain integer pesewas. The public preview does not request personal information, payment data or staff credentials. The richer future checkout and administration requirements remain planned, not implemented integrations.
