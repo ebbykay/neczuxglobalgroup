@@ -1,12 +1,108 @@
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182525;background:#f7f8f5;line-height:1.55;font-weight:400;--ink:#182525;--brand:#102c2b;--green:#183b39;--gold:#d8b76a;--line:#dce2df;--muted:#53645d}
-*{box-sizing:border-box}
-body{margin:0}
-a{color:inherit}
-button,input{font:inherit}
-button,.button{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:6px;padding:.7rem 1rem;font-weight:650;cursor:pointer;text-decoration:none}
-button:disabled{opacity:.55;cursor:not-allowed}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bd8021;outline-offset:3px}
-input{padding:.65rem .8rem;border:1px solid #657571;border-radius:6px;background:white;min-width:0}
-h1,h2,p{margin-top:0}
-h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12}
-h2{font-size:1.45rem}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #000F7A;
+  --navy-dark: #00085A;
+  --navy-deep: #00063D;
+  --teal: #2ECFBE;
+  --teal-bright: #40E0D0;
+  --teal-dim: #1AADA0;
+  --warm-bg: #F7F8FA;
+  --ink: #0D0F1E;
+  --ink-muted: #5A6070;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: 'Lato', 'Open Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* Subtle dot grid for hero backgrounds */
+.bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(46,207,190,0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform: translateY(14px);} to {opacity:1; transform:translateY(0);} }
+.animate-fadeUp { animation: fadeUp 0.5s ease forwards; }
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+}
+.animate-pulse-ring { animation: pulse-ring 4s ease-in-out infinite; }
+
+/* Global selection */
+::selection { background: var(--teal); color: var(--ink); }
+
+/* Buttons */
+.ngg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+.ngg-btn-teal { background: var(--teal); color: var(--ink); border-color: var(--teal); }
+.ngg-btn-teal:hover { background: var(--teal-bright); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,207,190,0.35); }
+.ngg-btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+.ngg-btn-navy:hover { background: var(--navy-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,15,122,0.3); }
+.ngg-btn-outline { background: transparent; color: var(--navy); border-color: var(--navy); }
+.ngg-btn-outline:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+
+/* Card hover */
+.ngg-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(0,15,122,0.07);
+  box-shadow: 0 2px 8px rgba(0,15,122,0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ngg-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,15,122,0.16); border-color: rgba(46,207,190,0.2); }
+
+/* Toast */
+.ngg-toast {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.85rem 1.2rem; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.2);
+  font-family: 'Poppins', sans-serif; font-size: .88rem; font-weight: 500;
+  max-width: 380px; color: #fff;
+  animation: fadeUp 0.3s ease;
+}
+.ngg-toast-success { background: #22C55E; }
+.ngg-toast-error   { background: #EF4444; }
+.ngg-toast-info    { background: #3B82F6; }
