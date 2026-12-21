@@ -24,7 +24,7 @@ class PreviewTests(TestCase):
                     self.assertIn("Neczux Store", client.get("/").text)
                     self.assertEqual(client.get("/example.js").status_code, 200)
                     self.assertEqual(client.get("/api/health").json(),
-                                     {"status": "ok", "mode": "demo", "demo_orders_enabled": False})
+                                     {"status": "ok", "mode": "demo", "demo_orders_enabled": False, "admin_enabled": False})
                     self.assertEqual(len(client.get("/api/products").json()), 4)
                     self.assertEqual(client.post("/api/orders", json={
                         "items": [{"product_id": "demo-1", "quantity": 1}]

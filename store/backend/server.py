@@ -84,7 +84,7 @@ def create_app(db_path: Path | str | None = None, *, demo_orders: bool | None = 
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "mode": "demo", "demo_orders_enabled": enabled}
+        return {"status": "ok", "mode": "demo", "demo_orders_enabled": enabled, "admin_enabled": bool(token)}
 
     @app.get("/api/categories")
     def categories():

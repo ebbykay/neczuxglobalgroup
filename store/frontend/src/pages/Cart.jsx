@@ -1,11 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { fmtGHS } from "../api";
-import { useCart } from "../cart";
+import { useCart } from "../CartContext.jsx";
 
 export default function Cart() {
-  const { items, update, remove, subtotal, hasLocal, hasInternational } = useCart();
+  const { items, update, remove, subtotal, loading, error } = useCart();
 
+  if (loading) return <p className="p-10 text-center" role="status">Loading cart…</p>;
+  if (error) return <p className="p-10 text-center" role="alert">{error}</p>;
   if (items.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-20 text-center" data-testid="empty-cart">
@@ -13,7 +15,7 @@ export default function Cart() {
           <i className="fas fa-bag-shopping text-3xl text-ink-soft" />
         </div>
         <h1 className="text-2xl md:text-3xl font-head font-bold text-navy mb-3">Your cart is empty</h1>
-        <p className="text-ink-muted mb-7">Discover our hand-picked tech products — from same-day Accra deliveries to international essentials.</p>
+        <p className="text-ink-muted mb-7">Explore the sample product catalogue.</p>
         <Link to="/" className="ngg-btn ngg-btn-navy" data-testid="continue-shopping-empty">
           <i className="fas fa-arrow-left" /> Start shopping
         </Link>
@@ -21,8 +23,7 @@ export default function Cart() {
     );
   }
 
-  const deliveryFee = hasLocal ? 35 : 0;
-  const total = subtotal + deliveryFee;
+  const total = subtotal;
 
   return (
     <div className="max-w-[1240px] mx-auto px-6 py-12" data-testid="cart-page">
@@ -74,7 +75,7 @@ export default function Cart() {
             <div className="flex justify-between">
               <span className="text-ink-muted">Delivery</span>
               <span className="font-semibold text-navy" data-testid="summary-delivery">
-                {hasLocal ? fmtGHS(deliveryFee) : "Included"}
+                Not available
               </span>
             </div>
           </div>
@@ -85,23 +86,13 @@ export default function Cart() {
           </div>
 
           <Link to="/checkout" className="ngg-btn ngg-btn-teal w-full" data-testid="proceed-checkout">
-            Proceed to Checkout <i className="fas fa-arrow-right" />
+            Preview checkout <i className="fas fa-arrow-right" />
           </Link>
 
           <p className="text-[11px] text-ink-muted text-center mt-4">
-            Secure payment via <span className="font-semibold">Paystack</span> · Card · Mobile Money · Bank
+            Sample estimate only. No real payment is accepted.
           </p>
 
-          {hasLocal && (
-            <p className="mt-4 text-xs bg-emerald-50 text-emerald-800 rounded-md px-3 py-2 leading-relaxed">
-              <i className="fas fa-bolt mr-1" /> <strong>Same-day delivery</strong> available — order before 2pm.
-            </p>
-          )}
-          {hasInternational && (
-            <p className="mt-2 text-xs bg-teal/10 text-teal-dim rounded-md px-3 py-2 leading-relaxed">
-              <i className="fas fa-globe mr-1" /> Some items ship internationally — estimated 7–14 days.
-            </p>
-          )}
         </aside>
       </div>
     </div>

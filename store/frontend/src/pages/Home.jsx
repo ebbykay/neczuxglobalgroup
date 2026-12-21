@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { API, CATEGORY_ICONS } from "../api";
+import { listProducts, categoriesFromProducts, CATEGORY_ICONS } from "../api";
 import { ProductCard } from "../components/ProductCard";
 
 export default function Home() {
   const [categories, setCategories] = useState([]);
   const [featured, setFeatured] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    Promise.all([API.get("/categories"), API.get("/products?featured=true&limit=4")])
-      .then(([c, p]) => { setCategories(c.data); setFeatured(p.data); })
-      .finally(() => setLoading(false));
+    const c = new AbortController();
+    listProducts({signal:c.signal}).then(p => { setCategories(categoriesFromProducts(p)); setFeatured(p.slice(0,4)); })
+      .catch(e => { if(!c.signal.aborted) setError(e.message); })
+      .finally(() => { if(!c.signal.aborted) setLoading(false); });
+    return () => c.abort();
   }, []);
 
   return (
@@ -27,10 +30,10 @@ export default function Home() {
               Your Complete <span className="text-teal-bright">Technology</span> Store.
             </h1>
             <p className="text-white/75 text-lg leading-relaxed max-w-xl mb-8">
-              From workstations and routers to office equipment and software licences — quality, sourced for you and delivered across Ghana and worldwide.
+              From workstations and routers to office equipment and software licences — explore the sample catalogue as we develop the Neczux technology store.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/category/computing" className="ngg-btn ngg-btn-teal" data-testid="hero-cta-shop">
+              <Link to="/search" className="ngg-btn ngg-btn-teal" data-testid="hero-cta-shop">
                 Browse the Store <i className="fas fa-arrow-right" />
               </Link>
               <Link to="/track" className="ngg-btn !text-white !border-white/30 hover:!bg-white/10" data-testid="hero-cta-track">
@@ -39,9 +42,9 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-sm text-white/60 font-head font-medium">
               {[
-                ["fa-shield-halved", "Quality Assured"],
-                ["fa-bolt", "Same-Day in Accra"],
-                ["fa-lock", "Secure Paystack"],
+                ["fa-shield-halved", "Development preview"],
+                ["fa-box", "Sample catalogue"],
+                ["fa-lock", "Purchases disabled"],
               ].map(([i, t]) => (
                 <span key={t} className="flex items-center gap-2"><i className={`fas ${i} text-teal text-xs`} />{t}</span>
               ))}
@@ -66,7 +69,7 @@ export default function Home() {
         <div className="max-w-[1240px] mx-auto px-6">
           <div className="text-center mb-12">
             <span className="font-mono text-xs uppercase tracking-widest text-teal block mb-3">Shop by Category</span>
-            <h2 className="text-3xl md:text-4xl font-head font-bold text-navy">Six Categories. One Trusted Source.</h2>
+            <h2 className="text-3xl md:text-4xl font-head font-bold text-navy">Explore Our Catalogue</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -84,7 +87,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h3 className="font-head font-bold text-navy text-[1.05rem] leading-snug">{c.name}</h3>
-                    <span className="text-xs text-teal-dim font-semibold mt-0.5 block">{c.product_count} product{c.product_count === 1 ? "" : "s"} available</span>
+                    <span className="text-xs text-teal-dim font-semibold mt-0.5 block">{c.product_count} sample listing{c.product_count === 1 ? "" : "s"}</span>
                   </div>
                 </div>
                 <p className="text-sm text-ink-muted leading-relaxed flex-1">{c.description}</p>
@@ -102,13 +105,14 @@ export default function Home() {
         <div className="max-w-[1240px] mx-auto px-6">
           <div className="flex items-end justify-between mb-10 gap-4">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-teal block mb-2">Featured Products</span>
-              <h2 className="text-2xl md:text-3xl font-head font-bold text-navy">Hand-picked for you</h2>
+              <span className="font-mono text-xs uppercase tracking-widest text-teal block mb-2">Sample products</span>
+              <h2 className="text-2xl md:text-3xl font-head font-bold text-navy">Discover products</h2>
             </div>
-            <Link to="/category/computing" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-head font-semibold text-teal-dim hover:text-navy transition">
+            <Link to="/search" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-head font-semibold text-teal-dim hover:text-navy transition">
               View all <i className="fas fa-arrow-right text-xs" />
             </Link>
           </div>
+          {error && <p role="alert" className="text-red-700 mb-4">{error} — refresh to retry.</p>}
           {loading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[0,1,2,3].map(i => (<div key={i} className="aspect-[3/4] bg-warm-100 rounded-lg animate-pulse" />))}
@@ -121,23 +125,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUST STRIP */}
-      <section className="py-12 bg-white border-y border-navy/5">
-        <div className="max-w-[1240px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {[
-            ["fa-shield-halved", "Quality Assured", "Sourced from verified suppliers"],
-            ["fa-truck-fast", "Fast Delivery", "Same-day in Accra · 7–14 days global"],
-            ["fa-headset", "Expert Support", "WhatsApp & email-back support"],
-            ["fa-lock", "Secure Payments", "Paystack — Cards, MoMo, Bank"],
-          ].map(([icon, title, sub]) => (
-            <div key={title} className="px-2">
-              <i className={`fas ${icon} text-2xl text-teal mb-3`} />
-              <h4 className="font-head font-semibold text-navy text-sm mb-1">{title}</h4>
-              <p className="text-xs text-ink-muted leading-relaxed">{sub}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

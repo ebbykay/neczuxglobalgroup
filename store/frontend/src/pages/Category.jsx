@@ -1,40 +1,29 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { API, CATEGORY_ICONS } from "../api";
+import { listProducts, CATEGORY_ICONS } from "../api";
 import { ProductCard } from "../components/ProductCard";
 
-const CATEGORY_NAMES = {
-  computing: "Computing Devices",
-  "smart-devices": "Smart Devices",
-  connectivity: "Internet & Connectivity",
-  "office-equipment": "Office Equipment",
-  software: "Software & Digital Tools",
-  peripherals: "Peripherals & Accessories",
-};
+const CATEGORY_NAMES = { technology:"Technology", digital:"Digital", lifestyle:"Lifestyle", software:"Software" };
 
 export default function Category() {
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const sort = searchParams.get("sort") || "featured";
-  const delivery = searchParams.get("delivery") || "";
   const inStock = searchParams.get("in_stock") === "1";
   const search = searchParams.get("q") || "";
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (slug) params.set("category", slug);
-    if (sort) params.set("sort", sort);
-    if (delivery) params.set("delivery_type", delivery);
-    if (inStock) params.set("in_stock", "true");
-    if (search) params.set("search", search);
-    API.get(`/products?${params.toString()}`)
-      .then((r) => setProducts(r.data))
-      .finally(() => setLoading(false));
-  }, [slug, sort, delivery, inStock, search]);
+    setLoading(true); setError("");
+    const c = new AbortController();
+    listProducts({category:slug, sort, inStock, q:search, signal:c.signal})
+      .then(setProducts).catch(e=>{ if(!c.signal.aborted) {setError(e.message);setProducts([]);} })
+      .finally(()=>{if(!c.signal.aborted) setLoading(false);});
+    return ()=>c.abort();
+  }, [slug, sort, inStock, search]);
 
   const brands = useMemo(() => {
     const set = new Set(products.map((p) => p.brand).filter(Boolean));
@@ -48,7 +37,7 @@ export default function Category() {
     setSearchParams(next);
   };
 
-  const title = CATEGORY_NAMES[slug] || "All Products";
+  const title = CATEGORY_NAMES[slug] || slug?.replace(/-/g," ") || "All Products";
 
   return (
     <div data-testid="category-page">
@@ -65,7 +54,7 @@ export default function Category() {
           </div>
           <h1 className="text-3xl md:text-4xl font-head font-bold tracking-tight mb-3 text-white">{title}</h1>
           <p className="text-white/70 max-w-2xl mx-auto">
-            Sourced for performance and reliability. Same-day delivery in Accra; international items delivered in 7–14 days.
+            Sample catalogue for development testing. Delivery and purchasing are not available.
           </p>
         </div>
       </section>
@@ -81,33 +70,16 @@ export default function Category() {
               className="w-full p-2.5 rounded-md border border-navy/15 bg-white text-sm focus:outline-none focus:border-teal"
               data-testid="sort-select"
             >
-              <option value="featured">Featured</option>
-              <option value="newest">Newest</option>
+              <option value="featured">Default</option>
               <option value="price-asc">Price: Low → High</option>
               <option value="price-desc">Price: High → Low</option>
             </select>
           </div>
 
           <div>
-            <h3 className="font-head font-semibold text-navy mb-3 text-sm">Delivery</h3>
-            <div className="space-y-2 text-sm">
-              {[
-                ["", "All deliveries"],
-                ["local_same_day", "Same Day (Ghana)"],
-                ["international", "International (7–14 days)"],
-              ].map(([val, label]) => (
-                <label key={val || "all"} className="flex items-center gap-2 cursor-pointer hover:text-navy" data-testid={`filter-delivery-${val || "all"}`}>
-                  <input type="radio" name="delivery" checked={delivery === val} onChange={() => setParam("delivery", val)} className="accent-teal-dim" />
-                  <span>{label}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div>
             <h3 className="font-head font-semibold text-navy mb-3 text-sm">Availability</h3>
             <label className="flex items-center gap-2 cursor-pointer text-sm" data-testid="filter-instock">
-              <input type="checkbox" checked={inStock} onChange={(e) => setParam("in_stock", e.target.checked)} className="accent-teal-dim" />
+              <input type="checkbox" checked={inStock} onChange={(e) => setParam("in_stock", e.target.checked ? "1" : "")} className="accent-teal-dim" />
               <span>In stock only</span>
             </label>
           </div>
@@ -132,6 +104,7 @@ export default function Category() {
             <p className="text-sm text-ink-muted" data-testid="results-count">{loading ? "Loading…" : `${products.length} product${products.length === 1 ? "" : "s"} found`}</p>
           </div>
 
+          {error && <p role="alert" className="text-red-700 mb-4">{error} — refresh to retry.</p>}
           {loading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[0,1,2,3,4,5].map(i => (<div key={i} className="aspect-[3/4] bg-warm-100 rounded-lg animate-pulse" />))}
